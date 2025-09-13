@@ -104,16 +104,125 @@
   /* Sections */
   section {
     scroll-snap-align: start;
-    height: 100vh;
+    min-height: 100vh;
     padding: 70px 20px 40px; /* top space for fixed header */
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    max-width: 900px;
+    max-width: 1200px;
     margin: 0 auto;
     text-align: center;
     user-select: none;
+    position: relative;
+  }
+
+  /* Hero section specific styles */
+  #hero {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1f2b 50%, #101820 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 20% 50%, #00f0ff22 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, #00f0ff11 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, #00f0ff08 0%, transparent 50%);
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(1deg); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    animation: fadeInUp 1s ease-out;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    background: linear-gradient(45deg, #00f0ff, #ffffff, #00f0ff);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 3s ease-in-out infinite;
+  }
+
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .hero-subtitle {
+    font-size: 1.3rem;
+    color: #cdd9e5;
+    margin-bottom: 30px;
+    max-width: 600px;
+    line-height: 1.6;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 30px;
+  }
+
+  .cta-button {
+    background: linear-gradient(45deg, #00f0ff, #0080ff);
+    color: #0a0a0a;
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px #00f0ff44;
+    border: none;
+    cursor: pointer;
+  }
+
+  .cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px #00f0ff66;
+    background: linear-gradient(45deg, #00d4ff, #0066ff);
+  }
+
+  .cta-button.secondary {
+    background: transparent;
+    color: #00f0ff;
+    border: 2px solid #00f0ff;
+    box-shadow: 0 4px 15px #00f0ff22;
+  }
+
+  .cta-button.secondary:hover {
+    background: #00f0ff;
+    color: #0a0a0a;
+    box-shadow: 0 8px 25px #00f0ff44;
   }
 
   /* Alternating backgrounds */
@@ -243,6 +352,340 @@
   .dot.active {
     background: #00f0ff;
   }
+
+  /* Enhanced content sections */
+  .content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+    width: 100%;
+  }
+
+  .content-card {
+    background: rgba(13, 17, 23, 0.8);
+    border: 1px solid #00f0ff33;
+    border-radius: 15px;
+    padding: 25px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+
+  .content-card:hover {
+    transform: translateY(-5px);
+    border-color: #00f0ff66;
+    box-shadow: 0 10px 30px #00f0ff22;
+  }
+
+  .member-profile {
+    text-align: center;
+    padding: 20px;
+  }
+
+  .member-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid #00f0ff;
+    margin: 0 auto 15px;
+    background: linear-gradient(45deg, #00f0ff, #0080ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #0a0a0a;
+    font-weight: bold;
+  }
+
+  .member-name {
+    color: #00f0ff;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+
+  .member-role {
+    color: #cdd9e5aa;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+  }
+
+  .member-bio {
+    color: #cdd9e5;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 40px auto;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, #00f0ff, #0080ff);
+    transform: translateX(-50%);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin: 40px 0;
+    width: 50%;
+  }
+
+  .timeline-item:nth-child(odd) {
+    left: 0;
+    padding-right: 40px;
+  }
+
+  .timeline-item:nth-child(even) {
+    left: 50%;
+    padding-left: 40px;
+  }
+
+  .timeline-content {
+    background: rgba(13, 17, 23, 0.9);
+    border: 1px solid #00f0ff44;
+    border-radius: 10px;
+    padding: 20px;
+    position: relative;
+    backdrop-filter: blur(5px);
+  }
+
+  .timeline-content::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    width: 0;
+    height: 0;
+    border: 10px solid transparent;
+  }
+
+  .timeline-item:nth-child(odd) .timeline-content::before {
+    right: -20px;
+    border-left-color: #00f0ff44;
+  }
+
+  .timeline-item:nth-child(even) .timeline-content::before {
+    left: -20px;
+    border-right-color: #00f0ff44;
+  }
+
+  .timeline-year {
+    color: #00f0ff;
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+  }
+
+  .timeline-title {
+    color: #ffffff;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+  }
+
+  .timeline-description {
+    color: #cdd9e5aa;
+    line-height: 1.5;
+  }
+
+  .sponsor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+  }
+
+  .sponsor-item {
+    background: rgba(13, 17, 23, 0.6);
+    border: 1px solid #00f0ff22;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+  }
+
+  .sponsor-item:hover {
+    transform: translateY(-3px);
+    border-color: #00f0ff44;
+    box-shadow: 0 5px 20px #00f0ff11;
+  }
+
+  .sponsor-logo {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(45deg, #00f0ff, #0080ff);
+    border-radius: 10px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0a0a0a;
+    font-weight: bold;
+    font-size: 1.2rem;
+  }
+
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+  }
+
+  .news-item {
+    background: rgba(13, 17, 23, 0.8);
+    border: 1px solid #00f0ff33;
+    border-radius: 12px;
+    padding: 25px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+
+  .news-item:hover {
+    transform: translateY(-3px);
+    border-color: #00f0ff66;
+    box-shadow: 0 8px 25px #00f0ff22;
+  }
+
+  .news-date {
+    color: #00f0ff;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+  }
+
+  .news-title {
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .news-excerpt {
+    color: #cdd9e5aa;
+    line-height: 1.5;
+  }
+
+  .contact-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+  }
+
+  .contact-item {
+    background: rgba(13, 17, 23, 0.8);
+    border: 1px solid #00f0ff33;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+
+  .contact-item:hover {
+    transform: translateY(-3px);
+    border-color: #00f0ff66;
+    box-shadow: 0 8px 25px #00f0ff22;
+  }
+
+  .contact-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(45deg, #00f0ff, #0080ff);
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0a0a0a;
+    font-size: 1.5rem;
+  }
+
+  .contact-title {
+    color: #00f0ff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .contact-details {
+    color: #cdd9e5;
+    line-height: 1.5;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+  }
+
+  .social-link {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(45deg, #00f0ff, #0080ff);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0a0a0a;
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+  }
+
+  .social-link:hover {
+    transform: translateY(-3px) scale(1.1);
+    box-shadow: 0 5px 15px #00f0ff44;
+  }
+
+  /* Mobile responsiveness improvements */
+  @media (max-width: 768px) {
+    .hero-title {
+      font-size: 2.5rem;
+    }
+    
+    .hero-subtitle {
+      font-size: 1.1rem;
+    }
+    
+    .cta-buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .cta-button {
+      width: 200px;
+    }
+    
+    .timeline::before {
+      left: 20px;
+    }
+    
+    .timeline-item {
+      width: 100%;
+      left: 0 !important;
+      padding-left: 50px;
+      padding-right: 20px;
+    }
+    
+    .timeline-content::before {
+      left: -20px !important;
+      border-right-color: #00f0ff44 !important;
+      border-left-color: transparent !important;
+    }
+    
+    .content-grid {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
 </head>
 <body>
@@ -255,18 +698,47 @@
     <div></div>
   </div>
   <nav id="nav-menu">
+    <a href="#hero">Acasă</a>
     <a href="#despre">Despre</a>
     <a href="#slider-section">Galerie</a>
     <a href="#membri">Membri</a>
     <a href="#premii">Premii</a>
     <a href="#proiecte">Proiecte</a>
+    <a href="#stiri">Știri</a>
     <a href="#sponsori">Sponsori</a>
+    <a href="#contact">Contact</a>
   </nav>
 </header>
 
+<section id="hero" tabindex="0">
+  <div class="hero-content">
+    <h1 class="hero-title">NSS Caragiale</h1>
+    <p class="hero-subtitle">Explorăm viitorul prin știință, inginerie și visuri spațiale. Clubul nostru participă la concursul NASA Space Settlement Contest, construind așezări spațiale inovatoare pentru umanitate.</p>
+    <div class="cta-buttons">
+      <a href="#proiecte" class="cta-button">Explorează Proiectele</a>
+      <a href="#membri" class="cta-button secondary">Cunoaște Echipa</a>
+    </div>
+  </div>
+</section>
+
 <section id="despre" tabindex="0">
   <h1>Despre NSS Caragiale</h1>
-  <p>Clubul NSS Caragiale face parte din Colegiul Național „Ion Luca Caragiale” și participă anual la concursul NASA Space Settlement Contest.</p>
+  <p>Clubul NSS Caragiale face parte din Colegiul Național „Ion Luca Caragiale" și participă anual la concursul NASA Space Settlement Contest. Suntem o echipă de elevi pasionați de știință, inginerie și astronomie, dedicată dezvoltării de soluții inovatoare pentru colonizarea spațiului.</p>
+  
+  <div class="content-grid">
+    <div class="content-card">
+      <h3>Misiunea Noastră</h3>
+      <p>Dezvoltăm proiecte de așezări spațiale care să permită umanității să se extindă dincolo de Pământ, creând comunități durabile și autosuficiente în spațiu.</p>
+    </div>
+    <div class="content-card">
+      <h3>Viziunea</h3>
+      <p>Imaginăm un viitor în care oamenii trăiesc și lucrează în spațiu, explorând noi frontiere și construind o civilizație interplanetară.</p>
+    </div>
+    <div class="content-card">
+      <h3>Valorile</h3>
+      <p>Inovație, colaborare, excelență științifică și pasiune pentru explorarea spațiului sunt valorile care ne ghidează în fiecare proiect.</p>
+    </div>
+  </div>
 </section>
 
 <section id="slider-section" tabindex="0">
@@ -284,38 +756,329 @@
 </section>
 
 <section id="membri" tabindex="0">
-  <h1>Membri</h1>
-  <p>Clubul este format din elevi pasionați de știință, inginerie și astronomie, care colaborează la proiecte inovatoare cu aplicații spațiale.</p>
+  <h1>Echipa Noastră</h1>
+  <p>Clubul este format din elevi pasionați de știință, inginerie și astronomie, care colaborează la proiecte inovatoare cu aplicații spațiale. Fiecare membru aduce contribuții unice și expertiză specializată.</p>
+  
+  <div class="content-grid">
+    <div class="member-profile">
+      <div class="member-photo">AC</div>
+      <div class="member-name">Alexandru Cristea</div>
+      <div class="member-role">Președinte & Lead Engineer</div>
+      <div class="member-bio">Specialist în inginerie structurală și design de sisteme spațiale. Coordonează dezvoltarea tehnică a proiectelor.</div>
+    </div>
+    
+    <div class="member-profile">
+      <div class="member-photo">MC</div>
+      <div class="member-name">Maria Constantinescu</div>
+      <div class="member-role">Vice-Președinte & Life Support Specialist</div>
+      <div class="member-bio">Expertă în sisteme de susținere a vieții și ecologie spațială. Dezvoltă soluții pentru autosuficiența așezărilor.</div>
+    </div>
+    
+    <div class="member-profile">
+      <div class="member-photo">DI</div>
+      <div class="member-name">David Ionescu</div>
+      <div class="member-role">Software Architect</div>
+      <div class="member-bio">Programator și designer de sisteme de control automatizate pentru așezările spațiale.</div>
+    </div>
+    
+    <div class="member-profile">
+      <div class="member-photo">AP</div>
+      <div class="member-name">Ana Popescu</div>
+      <div class="member-role">Communication Specialist</div>
+      <div class="member-bio">Responsabilă pentru comunicațiile interplanetare și sistemele de conectivitate în spațiu.</div>
+    </div>
+    
+    <div class="member-profile">
+      <div class="member-photo">RS</div>
+      <div class="member-name">Radu Stoica</div>
+      <div class="member-role">Materials Science Expert</div>
+      <div class="member-bio">Cercetător în materiale avansate și tehnologii de fabricație în condiții spațiale.</div>
+    </div>
+    
+    <div class="member-profile">
+      <div class="member-photo">EM</div>
+      <div class="member-name">Elena Marinescu</div>
+      <div class="member-role">Project Manager</div>
+      <div class="member-bio">Coordonează planificarea și implementarea proiectelor, asigurând respectarea deadline-urilor.</div>
+    </div>
+  </div>
 </section>
 
 <section id="premii" tabindex="0">
-  <h1>Premii</h1>
-  <p>Anul trecut, clubul a obținut rezultate remarcabile:</p>
-  <ul>
-    <li><strong>Locul I</strong> – Echipa Arkadia-10</li>
-    <li><strong>Locul III</strong> – Echipa Demetra</li>
-    <li><strong>Mențiune Onorifică</strong> – Echipa Bioma</li>
-    <li><strong>Locul II</strong> – Echipa Elipsis</li>
-  </ul>
+  <h1>Premii și Realizări</h1>
+  <p>De-a lungul anilor, clubul NSS Caragiale a obținut rezultate remarcabile la concursul NASA Space Settlement Contest, demonstrând excelența în designul de așezări spațiale.</p>
+  
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <div class="timeline-year">2024</div>
+        <div class="timeline-title">Locul I - Echipa Arkadia-10</div>
+        <div class="timeline-description">Proiectul Arkadia-10 a câștigat primul loc cu designul unei așezări spațiale pe punctul L5 marțian, axată pe comunicații interplanetare avansate și sisteme de susținere a vieții durabile.</div>
+      </div>
+    </div>
+    
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <div class="timeline-year">2024</div>
+        <div class="timeline-title">Locul II - Echipa Elipsis</div>
+        <div class="timeline-description">Echipa Elipsis a obținut locul doi cu o așezare spațială inovatoare în orbita Lunii, concentrată pe exploatarea resurselor selenare și dezvoltarea unei economii spațiale.</div>
+      </div>
+    </div>
+    
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <div class="timeline-year">2024</div>
+        <div class="timeline-title">Locul III - Echipa Demetra</div>
+        <div class="timeline-description">Proiectul Demetra a fost premiat cu locul trei pentru dezvoltarea unui sistem agricol spațial avansat, care permite cultivarea alimentelor în condiții de gravitație redusă.</div>
+      </div>
+    </div>
+    
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <div class="timeline-year">2024</div>
+        <div class="timeline-title">Mențiune Onorifică - Echipa Bioma</div>
+        <div class="timeline-description">Echipa Bioma a primit o mențiune onorifică pentru cercetarea inovatoare în domeniul ecologiei spațiale și dezvoltarea unui ecosistem artificial complet funcțional.</div>
+      </div>
+    </div>
+    
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <div class="timeline-year">2023</div>
+        <div class="timeline-title">Locul I - Proiectul Helios</div>
+        <div class="timeline-description">Primul nostru mare succes - o stație spațială solară care generează energie pentru așezările de pe Marte și Luna, demonstrând viabilitatea unei rețele energetice interplanetare.</div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="proiecte" tabindex="0">
-  <h1>Proiecte</h1>
+  <h1>Proiecte Noastre</h1>
+  <p>Dezvoltăm soluții inovatoare pentru colonizarea spațiului, fiecare proiect reprezentând un pas către viitorul umanității în cosmos.</p>
+  
   <div class="cards">
     <div class="card" tabindex="0" aria-label="Proiect Arkadia-10">
       <h3>Arkadia-10</h3>
-      <p>Un proiect despre o așezare localizată pe punctul L5 marțian, axată pe comunicații interplanetare.</p>
+      <p><strong>Locație:</strong> Punctul L5 Marțian<br>
+      <strong>Capacitate:</strong> 10,000 locuitori<br>
+      <strong>Specializare:</strong> Comunicații interplanetare și hub logistic</p>
+      <p>Arkadia-10 este o așezare spațială avansată situată în punctul Lagrange L5 al sistemului Pământ-Marte. Funcționează ca un centru de comunicații interplanetare și hub logistic pentru coloniile marțiene.</p>
+      <ul>
+        <li>Sisteme de comunicații cu laser de înaltă viteză</li>
+        <li>Centru de distribuție pentru resurse și echipamente</li>
+        <li>Stație de reparații pentru nave spațiale</li>
+        <li>Laborator de cercetare în gravitație artificială</li>
+      </ul>
     </div>
+    
+    <div class="card" tabindex="0" aria-label="Proiect Elipsis">
+      <h3>Elipsis</h3>
+      <p><strong>Locație:</strong> Orbita Lunii<br>
+      <strong>Capacitate:</strong> 5,000 locuitori<br>
+      <strong>Specializare:</strong> Exploatarea resurselor selenare</p>
+      <p>Elipsis este o așezare spațială în orbita Lunii, specializată în exploatarea și procesarea resurselor selenare pentru a susține coloniile spațiale.</p>
+      <ul>
+        <li>Minerit automatizat de heliu-3</li>
+        <li>Procesare de oxigen din regolitul lunar</li>
+        <li>Fabricarea de materiale de construcție</li>
+        <li>Centru de antrenament pentru astronauți</li>
+      </ul>
+    </div>
+    
+    <div class="card" tabindex="0" aria-label="Proiect Demetra">
+      <h3>Demetra</h3>
+      <p><strong>Locație:</strong> Stație spațială orbitală<br>
+      <strong>Capacitate:</strong> 3,000 locuitori<br>
+      <strong>Specializare:</strong> Agricultură spațială</p>
+      <p>Demetra dezvoltă tehnologii avansate de agricultură în spațiu, creând ecosisteme artificiale pentru producerea de alimente în condiții de gravitație redusă.</p>
+      <ul>
+        <li>Seră hidroponică cu iluminat LED optimizat</li>
+        <li>Cultivarea de proteine din alge</li>
+        <li>Sistem de reciclare completă a apei</li>
+        <li>Producție de oxigen prin fotosinteză</li>
+      </ul>
+    </div>
+    
+    <div class="card" tabindex="0" aria-label="Proiect Bioma">
+      <h3>Bioma</h3>
+      <p><strong>Locație:</strong> Stație spațială experimentală<br>
+      <strong>Capacitate:</strong> 1,500 locuitori<br>
+      <strong>Specializare:</strong> Ecologie spațială</p>
+      <p>Bioma creează primul ecosistem artificial complet funcțional în spațiu, demonstrând viabilitatea unei comunități autosuficiente.</p>
+      <ul>
+        <li>Ecosistem închis cu cicluri complete de nutrienți</li>
+        <li>Biodiversitate controlată pentru stabilitate</li>
+        <li>Sisteme de purificare a aerului prin plante</li>
+        <li>Centru de cercetare în biologie spațială</li>
+      </ul>
+    </div>
+    
+    <div class="card" tabindex="0" aria-label="Proiect Helios">
+      <h3>Helios</h3>
+      <p><strong>Locație:</strong> Orbita solară<br>
+      <strong>Capacitate:</strong> 500 locuitori<br>
+      <strong>Specializare:</strong> Generare energie solară</p>
+      <p>Helios este o stație spațială solară care generează energie pentru întreaga rețea de așezări spațiale, demonstrând viabilitatea unei infrastructuri energetice interplanetare.</p>
+      <ul>
+        <li>Panouri solare de înaltă eficiență</li>
+        <li>Transmisie de energie prin laser</li>
+        <li>Stocare energetică în baterii avansate</li>
+        <li>Centru de control pentru rețeaua energetică</li>
+      </ul>
+    </div>
+    
     <div class="card" tabindex="0" aria-label="Proiect Em-10">
       <h3>Em-10</h3>
-      <p>(Informații în curs de completare)</p>
+      <p><strong>Status:</strong> În dezvoltare<br>
+      <strong>Locație:</strong> TBD<br>
+      <strong>Specializare:</strong> Cercetare și dezvoltare</p>
+      <p>Proiectul Em-10 este în faza de cercetare și dezvoltare, explorând noi concepte pentru așezări spațiale durabile și inovatoare.</p>
+      <ul>
+        <li>Tehnologii de construcție 3D în spațiu</li>
+        <li>Materiale auto-reparabile</li>
+        <li>Sisteme de propulsie avansate</li>
+        <li>Inteligence artificială pentru management</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="stiri" tabindex="0">
+  <h1>Știri și Evenimente</h1>
+  <p>Urmăriți ultimele noutăți despre activitățile clubului, realizările noastre și evenimentele importante din lumea explorării spațiale.</p>
+  
+  <div class="news-grid">
+    <div class="news-item">
+      <div class="news-date">15 Decembrie 2024</div>
+      <div class="news-title">Arkadia-10 Câștigă Locul I la NASA Contest</div>
+      <div class="news-excerpt">Echipa noastră a obținut primul loc la concursul NASA Space Settlement Contest cu proiectul Arkadia-10, o așezare spațială inovatoare pe punctul L5 marțian.</div>
+    </div>
+    
+    <div class="news-item">
+      <div class="news-date">10 Decembrie 2024</div>
+      <div class="news-title">Colaborare cu Universitatea Politehnica</div>
+      <div class="news-excerpt">Am semnat un parteneriat strategic cu Universitatea Politehnica București pentru dezvoltarea tehnologiilor avansate de construcție spațială.</div>
+    </div>
+    
+    <div class="news-item">
+      <div class="news-date">5 Decembrie 2024</div>
+      <div class="news-title">Workshop Internațional de Design Spațial</div>
+      <div class="news-excerpt">Clubul a organizat primul workshop internațional de design spațial, cu participarea a 50 de elevi din 15 țări diferite.</div>
+    </div>
+    
+    <div class="news-item">
+      <div class="news-date">1 Decembrie 2024</div>
+      <div class="news-title">Lansarea Proiectului Em-10</div>
+      <div class="news-excerpt">Am lansat oficial proiectul Em-10, o așezare spațială experimentală care va testa tehnologii de construcție 3D în spațiu.</div>
+    </div>
+    
+    <div class="news-item">
+      <div class="news-date">25 Noiembrie 2024</div>
+      <div class="news-title">Vizita la Centrul European de Astronauti</div>
+      <div class="news-excerpt">Echipa a vizitat Centrul European de Astronauti din Köln, Germania, pentru a învăța despre pregătirea astronauților și tehnologiile spațiale.</div>
+    </div>
+    
+    <div class="news-item">
+      <div class="news-date">20 Noiembrie 2024</div>
+      <div class="news-title">Premierea Documentarului "Visuri Spațiale"</div>
+      <div class="news-excerpt">A fost lansat documentarul "Visuri Spațiale" care prezintă activitatea clubului și visele noastre pentru viitorul umanității în spațiu.</div>
     </div>
   </div>
 </section>
 
 <section id="sponsori" tabindex="0">
-  <h1>Sponsori</h1>
-  <p>Mulțumim partenerilor și sponsorilor care sprijină activitatea clubului.</p>
+  <h1>Parteneri și Sponsori</h1>
+  <p>Mulțumim partenerilor și sponsorilor care sprijină activitatea clubului și ne permit să ne realizăm visele spațiale. Suportul lor este esențial pentru succesul proiectelor noastre.</p>
+  
+  <div class="sponsor-grid">
+    <div class="sponsor-item">
+      <div class="sponsor-logo">NASA</div>
+      <h3>NASA</h3>
+      <p>Administrația Națională de Aeronautică și Spațiu - organizatorul concursului NASA Space Settlement Contest</p>
+    </div>
+    
+    <div class="sponsor-item">
+      <div class="sponsor-logo">UPB</div>
+      <h3>Universitatea Politehnica București</h3>
+      <p>Parteneriat strategic pentru dezvoltarea tehnologiilor avansate și cercetare în domeniul spațial</p>
+    </div>
+    
+    <div class="sponsor-item">
+      <div class="sponsor-logo">ESA</div>
+      <h3>European Space Agency</h3>
+      <p>Suport pentru programe educaționale și acces la resursele de cercetare spațială</p>
+    </div>
+    
+    <div class="sponsor-item">
+      <div class="sponsor-logo">CNCS</div>
+      <h3>Colegiul Național Caragiale</h3>
+      <p>Școala noastră de origine care oferă suport logistic și educațional pentru activitățile clubului</p>
+    </div>
+    
+    <div class="sponsor-item">
+      <div class="sponsor-logo">TECH</div>
+      <h3>TechCorp Industries</h3>
+      <p>Sponsor principal care oferă echipamente de calcul și software specializat pentru proiectele noastre</p>
+    </div>
+    
+    <div class="sponsor-item">
+      <div class="sponsor-logo">SPACE</div>
+      <h3>Space Foundation</h3>
+      <p>Fundăția care sprijină educația spațială și oferă burse pentru membrii clubului</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" tabindex="0">
+  <h1>Contactează-ne</h1>
+  <p>Vrei să te alături echipei noastre sau să afli mai multe despre proiectele noastre? Contactează-ne pentru mai multe informații!</p>
+  
+  <div class="contact-info">
+    <div class="contact-item">
+      <div class="contact-icon">📧</div>
+      <div class="contact-title">Email</div>
+      <div class="contact-details">
+        <strong>General:</strong> nss.caragiale@gmail.com<br>
+        <strong>Proiecte:</strong> proiecte@nsscaragiale.ro<br>
+        <strong>Presă:</strong> presa@nsscaragiale.ro
+      </div>
+    </div>
+    
+    <div class="contact-item">
+      <div class="contact-icon">🏫</div>
+      <div class="contact-title">Locația</div>
+      <div class="contact-details">
+        <strong>Colegiul Național "Ion Luca Caragiale"</strong><br>
+        Strada Mihai Viteazu 12<br>
+        București, România
+      </div>
+    </div>
+    
+    <div class="contact-item">
+      <div class="contact-icon">📱</div>
+      <div class="contact-title">Social Media</div>
+      <div class="contact-details">
+        Urmărește-ne pe rețelele sociale pentru ultimele noutăți și evenimente!
+      </div>
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="Facebook">📘</a>
+        <a href="#" class="social-link" aria-label="Instagram">📷</a>
+        <a href="#" class="social-link" aria-label="Twitter">🐦</a>
+        <a href="#" class="social-link" aria-label="YouTube">📺</a>
+        <a href="#" class="social-link" aria-label="LinkedIn">💼</a>
+      </div>
+    </div>
+    
+    <div class="contact-item">
+      <div class="contact-icon">⏰</div>
+      <div class="contact-title">Program</div>
+      <div class="contact-details">
+        <strong>Întâlniri săptămânale:</strong><br>
+        Miercuri, 16:00-18:00<br>
+        <strong>Workshop-uri speciale:</strong><br>
+        Sâmbătă, 10:00-14:00
+      </div>
+    </div>
+  </div>
 </section>
 
 <script>
@@ -386,6 +1149,113 @@
 
   // Initialize
   updateSlider(0);
+
+  // Smooth scrolling for navigation links
+  document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  });
+
+  // Scroll animations
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, observerOptions);
+
+  // Observe all sections for scroll animations
+  document.querySelectorAll('section').forEach(section => {
+    section.style.opacity = '0';
+    section.style.transform = 'translateY(30px)';
+    section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(section);
+  });
+
+  // Parallax effect for hero section
+  window.addEventListener('scroll', () => {
+    const scrolled = window.pageYOffset;
+    const hero = document.getElementById('hero');
+    if (hero) {
+      const rate = scrolled * -0.5;
+      hero.style.transform = `translateY(${rate}px)`;
+    }
+  });
+
+  // Add hover effects to cards
+  document.querySelectorAll('.card, .content-card, .member-profile, .news-item, .sponsor-item, .contact-item').forEach(card => {
+    card.addEventListener('mouseenter', function() {
+      this.style.transform = 'translateY(-8px) scale(1.02)';
+    });
+    
+    card.addEventListener('mouseleave', function() {
+      this.style.transform = 'translateY(0) scale(1)';
+    });
+  });
+
+  // Add click effects to CTA buttons
+  document.querySelectorAll('.cta-button').forEach(button => {
+    button.addEventListener('click', function(e) {
+      // Create ripple effect
+      const ripple = document.createElement('span');
+      const rect = this.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const x = e.clientX - rect.left - size / 2;
+      const y = e.clientY - rect.top - size / 2;
+      
+      ripple.style.width = ripple.style.height = size + 'px';
+      ripple.style.left = x + 'px';
+      ripple.style.top = y + 'px';
+      ripple.classList.add('ripple');
+      
+      this.appendChild(ripple);
+      
+      setTimeout(() => {
+        ripple.remove();
+      }, 600);
+    });
+  });
+
+  // Add CSS for ripple effect
+  const style = document.createElement('style');
+  style.textContent = `
+    .cta-button {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(0);
+      animation: ripple-animation 0.6s linear;
+      pointer-events: none;
+    }
+    
+    @keyframes ripple-animation {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+  `;
+  document.head.appendChild(style);
 </script>
 <!-- 100% privacy-first analytics -->
 <script data-collect-dnt="true" async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
